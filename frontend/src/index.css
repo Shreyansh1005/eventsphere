@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   EventSphere — Unified theme
+   Cinematic gold-on-dark, matched to hero.
+   This is now the DEFAULT look site-wide;
+   .light is available as an opt-out palette.
+═══════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-card: #000000;
+  --text-primary: #f7efdd;
+  --text-secondary: #bcae90;
+  --text-muted: #8c8069;
+
+  --stage-ink: #f7efdd;
+  --stage-ink-soft: #bcae90;
+  --gold-1: #e0a53f;
+  --gold-2: #b8721f;
+  --gold-3: #f7c65f;
+  --gold-4: #ffe9a8;
+  --amber-ember: #ff9d2e;
+  --garnet: #c2461f;
+  --gold-gradient: linear-gradient(135deg, var(--gold-2), var(--amber-ember) 45%, var(--gold-4) 100%);
+  --gold-gradient-text: linear-gradient(90deg, #d98a2b, #f7c65f 45%, #d98a2b);
+  --stage-glass-bg: rgba(0, 0, 0, 0.78);
+  --stage-glass-border: rgba(224, 165, 63, 0.26);
+  --stage-glow: rgba(255, 157, 46, 0.26);
+
+  --card-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover:
+    0 16px 48px rgba(255, 157, 46, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+
+  --brand-indigo: #6366f1;
+  --radius-card: 20px;
+}
+
+/* Opt-out light palette (previously the default). Apply via .light
+   on <html>/<body> if a light mode toggle is still desired. */
+.light {
+  --bg-primary: #f7f4ee;
+  --bg-secondary: #efe9df;
+  --bg-card: #fffcf7;
+  --text-primary: #201a10;
+  --text-secondary: #6b6151;
+  --text-muted: #9a8f7c;
+
+  --stage-ink: #201a10;
+  --stage-ink-soft: #6b6151;
+  --gold-1: #b8862e;
+  --gold-2: #8c6a1f;
+  --gold-3: #d9ac52;
+  --gold-4: #e9c878;
+  --garnet: #7a2732;
+  --gold-gradient: linear-gradient(135deg, var(--gold-2), var(--gold-1) 45%, var(--gold-3) 100%);
+  --gold-gradient-text: linear-gradient(90deg, #8c6a1f, #c79a3e 45%, #8c6a1f);
+  --stage-glass-bg: rgba(255, 250, 240, 0.88);
+  --stage-glass-border: rgba(140, 106, 31, 0.28);
+  --stage-glow: rgba(140, 106, 31, 0.18);
+
+  --card-shadow:
+    0 4px 24px rgba(32, 26, 16, 0.06),
+    0 1px 3px rgba(32, 26, 16, 0.04);
+  --card-shadow-hover:
+    0 16px 48px rgba(140, 106, 31, 0.12),
+    0 4px 12px rgba(32, 26, 16, 0.06);
+}
+
+/* Keep .dark identical to :root so any existing dark-mode toggle
+   logic in the app continues to resolve to the same cinematic look. */
+.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-card: #000000;
+  --text-primary: #f7efdd;
+  --text-secondary: #bcae90;
+  --text-muted: #8c8069;
+
+  --stage-ink: #f7efdd;
+  --stage-ink-soft: #bcae90;
+  --gold-1: #e0a53f;
+  --gold-2: #b8721f;
+  --gold-3: #f7c65f;
+  --gold-4: #ffe9a8;
+  --amber-ember: #ff9d2e;
+  --garnet: #c2461f;
+  --gold-gradient: linear-gradient(135deg, var(--gold-2), var(--amber-ember) 45%, var(--gold-4) 100%);
+  --gold-gradient-text: linear-gradient(90deg, #d98a2b, #f7c65f 45%, #d98a2b);
+  --stage-glass-bg: rgba(0, 0, 0, 0.78);
+  --stage-glass-border: rgba(224, 165, 63, 0.26);
+  --stage-glow: rgba(255, 157, 46, 0.26);
+
+  --card-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover:
+    0 16px 48px rgba(255, 157, 46, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+  html { scroll-behavior: auto; }
+  html {
+  background: #000000;
+}
+
+body {
+    background: #000000;
+    color: var(--text-primary);
+    font-family: Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(212, 175, 106, 0.25);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Surfaces */
+.card-surface {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--stage-glass-border);
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.25s;
+}
+.card-surface:hover {
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--gold-1);
+}
+
+.pill-surface {
+  background: var(--bg-card);
+  border-radius: 9999px;
+  border: 1px solid var(--stage-glass-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Gold UI */
+.text-gold-gradient {
+  background: var(--gold-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--gold-gradient);
+  color: #1b1710;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 10px 30px var(--stage-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-gold:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 40px var(--stage-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-gold:active { transform: scale(0.98); }
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1.5px solid var(--gold-1);
+  color: var(--stage-ink);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.btn-gold-outline:hover {
+  background: var(--stage-glow);
+  border-color: var(--gold-3);
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* Nav */
+.marquee-nav {
+  background: var(--stage-glass-bg);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border-bottom: 1px solid var(--stage-glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Scroll reveal helpers (used with AnimatedSection) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress bars that fill on scroll */
+.scroll-bar-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(212, 175, 106, 0.13);
+  overflow: hidden;
+}
+.light .scroll-bar-track {
+  background: rgba(140, 106, 31, 0.12);
+}
+.scroll-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold-gradient);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.scroll-bar-fill.is-filled {
+  transform: scaleX(1);
+}
+
+/* Layout */
+.max-w-container-max { max-width: 1400px; }
+.px-margin-desktop {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 768px) {
+  .px-margin-desktop { padding-left: 2rem; padding-right: 2rem; }
+}
+@media (min-width: 1024px) {
+  .px-margin-desktop { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 106, 0.35);
+  border-radius: 9999px;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.input-field:focus {
+  border-color: var(--gold-1);
+  box-shadow: 0 0 0 3px var(--stage-glow);
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--gold-1);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up, .scroll-bar-fill, .card-surface {
+    transition: none !important;
+  }
+}
+
+/* ── Site-wide Three.js atmosphere (App.jsx) ── */
+.site-atmosphere {
+  display: none !important;
+}
+.site-atmosphere canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+.es-app-shell {
+  background: transparent;
+}
+.es-app-shell > main,
+.es-app-shell header {
+  position: relative;
+  z-index: 10;
+}
+
+
+/* Active particle shape indicator */
+.es-shape-label {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  letter-spacing: 0.16em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #f2d690;
+  text-transform: uppercase;
+}
+.es-shape-label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4af6a;
+  box-shadow: 0 0 10px rgba(212, 175, 106, 0.8);
+  animation: es-label-pulse 1.6s ease-in-out infinite;
+}
+.es-shape-label-text {
+  min-width: 3.5rem;
+}
+@keyframes es-label-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+@media (max-width: 600px) {
+  .es-shape-label {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    font-size: 0.6rem;
+  }
+}

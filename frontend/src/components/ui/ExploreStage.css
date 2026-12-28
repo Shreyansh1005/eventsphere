@@ -1,0 +1,2379 @@
+/* ================================================================
+   EVENTSPHERE
+   SPATIAL EVENT CONSTELLATION
+   ================================================================ */
+
+.explore-stage {
+  position: relative;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  background: #020202;
+}
+
+/* ================================================================
+   STICKY SPACE
+   ================================================================ */
+
+.explore-sticky {
+  position: sticky;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(208, 166, 76, 0.045),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(70, 88, 140, 0.035),
+      transparent 60%
+    ),
+
+    #020202;
+
+  isolation: isolate;
+}
+
+/* ================================================================
+   GALAXY
+   ================================================================ */
+
+.explore-galaxy {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 52% 46%,
+      rgba(198, 157, 68, 0.07),
+      transparent 36%
+    ),
+
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(91, 105, 150, 0.05),
+      transparent 35%
+    ),
+
+    radial-gradient(
+      ellipse at 80% 25%,
+      rgba(95, 107, 156, 0.035),
+      transparent 35%
+    ),
+
+    #020202;
+}
+
+.galaxy-nebula {
+  position: absolute;
+
+  width: 1000px;
+
+  height: 1000px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  opacity: 0.13;
+
+  pointer-events: none;
+}
+
+.nebula-a {
+  top: -350px;
+
+  right: -250px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(219, 173, 75, 0.2),
+      transparent 68%
+    );
+
+  animation:
+    nebulaFloatA 18s
+    ease-in-out
+    infinite alternate;
+}
+
+.nebula-b {
+  bottom: -450px;
+
+  left: -300px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(102, 121, 180, 0.13),
+      transparent 70%
+    );
+
+  animation:
+    nebulaFloatB 22s
+    ease-in-out
+    infinite alternate;
+}
+
+.nebula-c {
+  top: 20%;
+
+  left: 35%;
+
+  width: 800px;
+
+  height: 800px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(210, 170, 82, 0.075),
+      transparent 70%
+    );
+
+  animation:
+    nebulaFloatC 26s
+    ease-in-out
+    infinite alternate;
+}
+
+.nebula-d {
+  top: 35%;
+
+  left: 70%;
+
+  width: 500px;
+
+  height: 500px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(80, 100, 180, 0.06),
+      transparent 70%
+    );
+
+  filter: blur(80px);
+}
+
+@keyframes nebulaFloatA {
+  from {
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1);
+  }
+
+  to {
+    transform:
+      translate3d(
+        -80px,
+        50px,
+        0
+      )
+      scale(1.08);
+  }
+}
+
+@keyframes nebulaFloatB {
+  from {
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      );
+  }
+
+  to {
+    transform:
+      translate3d(
+        90px,
+        -60px,
+        0
+      );
+  }
+}
+
+@keyframes nebulaFloatC {
+  from {
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(0.96);
+  }
+
+  to {
+    transform:
+      translate3d(
+        70px,
+        -40px,
+        0
+      )
+      scale(1.08);
+  }
+}
+
+/* ================================================================
+   STARFIELD
+   ================================================================ */
+
+.galaxy-stars {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 1px;
+
+  height: 1px;
+
+  transform-style: preserve-3d;
+
+  perspective: 1800px;
+}
+
+.galaxy-star {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: #d9b867;
+
+  box-shadow:
+    0 0 5px
+      rgba(220, 185, 105, 0.5);
+
+  transform-style: preserve-3d;
+}
+
+.galaxy-dust {
+  position: absolute;
+
+  width: 700px;
+
+  height: 260px;
+
+  border-radius: 50%;
+
+  filter: blur(50px);
+
+  opacity: 0.07;
+
+  transform: rotate(-18deg);
+}
+
+.dust-a {
+  left: 5%;
+
+  top: 18%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(214, 177, 91, 0.8),
+      transparent 70%
+    );
+}
+
+.dust-b {
+  right: 2%;
+
+  bottom: 15%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(102, 121, 180, 0.8),
+      transparent 70%
+    );
+
+  transform:
+    rotate(22deg);
+}
+
+/* ================================================================
+   3D SCENE
+   ================================================================ */
+
+.explore-scene {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 5;
+
+  perspective: 1800px;
+
+  perspective-origin: 50% 50%;
+
+  overflow: hidden;
+
+  transform-style: preserve-3d;
+}
+
+.explore-world {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 0;
+
+  height: 0;
+
+  transform-style: preserve-3d;
+
+  will-change: transform;
+}
+
+/* ================================================================
+   SPIRAL ROUTE
+   ================================================================ */
+
+.explore-spiral {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 0;
+
+  height: 0;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+}
+
+/* ------------------------------------------------
+   Base path
+   ------------------------------------------------ */
+
+.explore-spiral-seg {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  height: 2px;
+
+  transform-origin: center center;
+
+  transform-style: preserve-3d;
+
+  border-radius: 999px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(
+        205,
+        165,
+        74,
+        0.2
+      )
+      10%,
+      rgba(
+        241,
+        211,
+        140,
+        0.95
+      )
+      50%,
+      rgba(
+        205,
+        165,
+        74,
+        0.2
+      )
+      90%,
+      transparent
+    );
+
+  box-shadow:
+    0 0 5px
+      rgba(
+        215,
+        176,
+        80,
+        0.5
+      ),
+
+    0 0 14px
+      rgba(
+        215,
+        176,
+        80,
+        0.16
+      );
+}
+
+/* ------------------------------------------------
+   Travelled path becomes much brighter
+   ------------------------------------------------ */
+
+.explore-spiral-seg.is-travelled {
+  height: 2.8px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(
+        213,
+        175,
+        82,
+        0.35
+      ),
+      rgba(
+        255,
+        233,
+        164,
+        1
+      ),
+      rgba(
+        213,
+        175,
+        82,
+        0.35
+      ),
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px
+      rgba(
+        255,
+        224,
+        139,
+        0.9
+      ),
+
+    0 0 20px
+      rgba(
+        215,
+        176,
+        80,
+        0.42
+      );
+}
+
+/* ------------------------------------------------
+   Segment immediately around courier
+   ------------------------------------------------ */
+
+.explore-spiral-seg.is-near-courier {
+  height: 4px;
+
+  box-shadow:
+    0 0 10px
+      rgba(
+        255,
+        231,
+        161,
+        1
+      ),
+
+    0 0 28px
+      rgba(
+        224,
+        182,
+        84,
+        0.75
+      ),
+
+    0 0 55px
+      rgba(
+        224,
+        182,
+        84,
+        0.3
+      );
+}
+
+/* ================================================================
+   MAIN TRAVEL COURIER
+   ================================================================ */
+
+.explore-courier {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 1px;
+
+  height: 1px;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+
+  z-index: 20;
+}
+
+.courier-core {
+  position: absolute;
+
+  left: -7px;
+
+  top: -7px;
+
+  width: 14px;
+
+  height: 14px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #fffdf0 0%,
+      #ffe8a1 28%,
+      #d9a83e 58%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 7px
+      rgba(
+        255,
+        247,
+        205,
+        1
+      ),
+
+    0 0 18px
+      rgba(
+        255,
+        220,
+        115,
+        1
+      ),
+
+    0 0 40px
+      rgba(
+        220,
+        172,
+        69,
+        0.9
+      ),
+
+    0 0 80px
+      rgba(
+        220,
+        172,
+        69,
+        0.45
+      );
+
+  animation:
+    courierPulse
+    0.9s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes courierPulse {
+  from {
+    transform: scale(0.8);
+  }
+
+  to {
+    transform: scale(1.3);
+  }
+}
+
+/* ------------------------------------------------
+   Rotating rings around courier
+   ------------------------------------------------ */
+
+.courier-ring {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 32px;
+
+  height: 32px;
+
+  margin-left: -16px;
+
+  margin-top: -16px;
+
+  border:
+    1px solid
+    rgba(
+      244,
+      210,
+      125,
+      0.7
+    );
+
+  border-radius: 50%;
+}
+
+.ring-a {
+  transform:
+    rotateX(70deg)
+    scaleX(1.7);
+
+  animation:
+    courierOrbitA
+    2.2s
+    linear
+    infinite;
+}
+
+.ring-b {
+  transform:
+    rotateY(65deg)
+    scaleX(1.4);
+
+  animation:
+    courierOrbitB
+    1.8s
+    linear
+    infinite reverse;
+}
+
+.ring-c {
+  transform:
+    rotateX(35deg)
+    rotateZ(45deg)
+    scale(1.45);
+
+  border-color:
+    rgba(
+      205,
+      161,
+      65,
+      0.35
+    );
+
+  animation:
+    courierOrbitC
+    3s
+    linear
+    infinite;
+}
+
+@keyframes courierOrbitA {
+  to {
+    transform:
+      rotateX(70deg)
+      scaleX(1.7)
+      rotateZ(360deg);
+  }
+}
+
+@keyframes courierOrbitB {
+  to {
+    transform:
+      rotateY(65deg)
+      scaleX(1.4)
+      rotateZ(360deg);
+  }
+}
+
+@keyframes courierOrbitC {
+  to {
+    transform:
+      rotateX(35deg)
+      rotateZ(45deg)
+      scale(1.45)
+      rotateY(360deg);
+  }
+}
+
+/* ------------------------------------------------
+   Energy tail
+   ------------------------------------------------ */
+
+.courier-tail {
+  position: absolute;
+
+  left: -90px;
+
+  top: -1px;
+
+  width: 90px;
+
+  height: 2px;
+
+  transform-origin: right center;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(
+        214,
+        171,
+        73,
+        0.1
+      ),
+      rgba(
+        255,
+        225,
+        143,
+        0.9
+      )
+    );
+
+  filter: blur(1px);
+
+  box-shadow:
+    0 0 10px
+      rgba(
+        224,
+        181,
+        81,
+        0.7
+      );
+}
+
+/* ================================================================
+   TRAILING PARTICLES
+   ================================================================ */
+
+.explore-energy-particle {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 1px;
+
+  height: 1px;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+}
+
+.explore-energy-particle span {
+  display: block;
+
+  border-radius: 50%;
+
+  background: #fff4ce;
+
+  box-shadow:
+    0 0 5px
+      rgba(
+        255,
+        237,
+        173,
+        1
+      ),
+
+    0 0 15px
+      rgba(
+        219,
+        174,
+        78,
+        0.95
+      ),
+
+    0 0 30px
+      rgba(
+        219,
+        174,
+        78,
+        0.5
+      );
+}
+
+/* ================================================================
+   EVENT MANAGEMENT SPACE OBJECTS
+   ================================================================ */
+
+.explore-space-object {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 46px;
+
+  height: 46px;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.6s ease;
+}
+
+.space-object-icon {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px solid
+    rgba(
+      216,
+      176,
+      83,
+      0.28
+    );
+
+  border-radius: 50%;
+
+  color:
+    rgba(
+      230,
+      195,
+      117,
+      0.72
+    );
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        216,
+        176,
+        83,
+        0.1
+      ),
+      rgba(
+        4,
+        4,
+        4,
+        0.1
+      )
+    );
+
+  box-shadow:
+    0 0 20px
+      rgba(
+        213,
+        174,
+        85,
+        0.12
+      );
+
+  backdrop-filter:
+    blur(4px);
+}
+
+.space-object-orbit {
+  position: absolute;
+
+  inset: -8px;
+
+  border:
+    1px solid
+    rgba(
+      216,
+      176,
+      83,
+      0.1
+    );
+
+  border-radius: 50%;
+
+  transform:
+    rotateX(68deg)
+    scaleX(1.5);
+
+  animation:
+    objectOrbit
+    5s
+    linear
+    infinite;
+}
+
+@keyframes objectOrbit {
+  to {
+    transform:
+      rotateX(68deg)
+      scaleX(1.5)
+      rotateZ(360deg);
+  }
+}
+
+.explore-space-object.is-passed {
+  filter:
+    grayscale(0.3);
+
+  transform-style: preserve-3d;
+}
+
+/* ================================================================
+   DESTINATION BEACON
+   ================================================================ */
+
+.explore-destination-beacon {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 1px;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  z-index: 10;
+}
+
+.explore-destination-beacon span {
+  position: absolute;
+
+  left: -18px;
+
+  top: -18px;
+
+  width: 36px;
+
+  height: 36px;
+
+  border:
+    1px solid
+    rgba(
+      236,
+      201,
+      115,
+      0.55
+    );
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 20px
+      rgba(
+        221,
+        178,
+        76,
+        0.6
+      );
+
+  animation:
+    destinationPulse
+    1.8s
+    ease-in-out
+    infinite;
+}
+
+@keyframes destinationPulse {
+  0%,
+  100% {
+    transform: scale(0.8);
+
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: scale(1.7);
+
+    opacity: 0.9;
+  }
+}
+
+/* ================================================================
+   PLANETS / NODES
+   ================================================================ */
+
+.explore-planet {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 190px;
+
+  height: 190px;
+
+  margin-left: -95px;
+
+  margin-top: -95px;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+
+  z-index: 8;
+}
+
+.planet-orbit {
+  position: absolute;
+
+  inset: 0;
+
+  border:
+    1px solid
+    rgba(
+      213,
+      174,
+      85,
+      0.13
+    );
+
+  border-radius: 50%;
+
+  transform-style: preserve-3d;
+}
+
+.orbit-one {
+  transform:
+    rotateX(68deg)
+    rotateZ(18deg)
+    scale(1.15);
+}
+
+.orbit-two {
+  transform:
+    rotateY(70deg)
+    rotateZ(-25deg)
+    scale(1.35);
+}
+
+.orbit-three {
+  transform:
+    rotateX(40deg)
+    rotateZ(55deg)
+    scale(1.5);
+
+  border-color:
+    rgba(
+      242,
+      214,
+      144,
+      0.1
+    );
+}
+
+.orbit-four {
+  transform:
+    rotateY(35deg)
+    rotateZ(15deg)
+    scale(1.75);
+
+  border-color:
+    rgba(
+      215,
+      176,
+      88,
+      0.055
+    );
+}
+
+.planet-core {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 12px;
+
+  height: 12px;
+
+  margin-left: -6px;
+
+  margin-top: -6px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #fff1bc,
+      #d7ad54 50%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 12px
+      rgba(
+        216,
+        177,
+        88,
+        0.95
+      ),
+
+    0 0 35px
+      rgba(
+        216,
+        177,
+        88,
+        0.45
+      );
+}
+
+.planet-core span {
+  position: absolute;
+
+  inset: -6px;
+
+  border:
+    1px solid
+    rgba(
+      230,
+      195,
+      111,
+      0.35
+    );
+
+  border-radius: 50%;
+
+  animation:
+    planetPulse
+    2.5s
+    ease-in-out
+    infinite;
+}
+
+.planet-core span:nth-child(2) {
+  inset: -15px;
+
+  border-color:
+    rgba(
+      230,
+      195,
+      111,
+      0.12
+    );
+
+  animation-delay: 0.7s;
+}
+
+@keyframes planetPulse {
+  0%,
+  100% {
+    transform: scale(0.7);
+
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: scale(1.35);
+
+    opacity: 1;
+  }
+}
+
+.planet-pulse {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 4px;
+
+  height: 4px;
+
+  margin-left: -2px;
+
+  margin-top: -2px;
+
+  border-radius: 50%;
+
+  background: #fff2c4;
+
+  box-shadow:
+    0 0 12px
+      rgba(
+        255,
+        227,
+        144,
+        0.9
+      );
+}
+
+.planet-label {
+  position: absolute;
+
+  left: 50%;
+
+  top: calc(100% + 26px);
+
+  transform:
+    translateX(-50%);
+
+  white-space: nowrap;
+
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 0.3em;
+
+  color:
+    rgba(
+      215,
+      177,
+      92,
+      0.45
+    );
+}
+
+.explore-planet.is-active {
+  z-index: 15;
+}
+
+.explore-planet.is-active
+  .planet-core {
+  box-shadow:
+    0 0 15px
+      rgba(
+        255,
+        224,
+        139,
+        1
+      ),
+
+    0 0 40px
+      rgba(
+        216,
+        177,
+        88,
+        0.65
+      ),
+
+    0 0 80px
+      rgba(
+        216,
+        177,
+        88,
+        0.3
+      );
+}
+
+.explore-planet.is-active
+  .planet-label {
+  color:
+    rgba(
+      242,
+      214,
+      144,
+      0.9
+    );
+}
+
+/* ================================================================
+   SECTION PLANES
+   ================================================================ */
+
+.explore-plane {
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width:
+    min(
+      1180px,
+      92vw
+    );
+
+  transform-origin:
+    center center;
+
+  transform-style:
+    preserve-3d;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  will-change:
+    transform,
+    visibility,
+    opacity;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.explore-plane.is-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
+}
+
+.explore-plane-inner {
+  position: relative;
+
+  width: 100%;
+
+  padding:
+    4rem 0
+    4.75rem;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  transform-style:
+    preserve-3d;
+}
+
+.explore-plane-inner,
+.explore-plane-inner * {
+  scrollbar-width: none;
+}
+
+.explore-plane-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================================================================
+   GROUP
+   ================================================================ */
+
+.explore-group {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.5rem;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  background: transparent;
+}
+
+/* ================================================================
+   SECTION RESET
+   ================================================================ */
+
+.explore-plane section,
+.explore-plane .feat-stage,
+.explore-plane .eventgrid-stage,
+.explore-plane .category-runway,
+.explore-plane .stats-pulse,
+.explore-plane .search-section,
+.explore-plane .footer,
+.explore-plane footer {
+  height: auto !important;
+
+  min-height: 0 !important;
+
+  max-height: none !important;
+
+  margin: 0 !important;
+
+  padding-top:
+    0.4rem !important;
+
+  padding-bottom:
+    0.4rem !important;
+
+  background:
+    transparent !important;
+
+  overflow:
+    visible !important;
+}
+
+/* ================================================================
+   FORCE ACTIVE CONTENT
+   ================================================================ */
+
+.explore-plane.is-visible
+  .eventgrid-cell,
+.explore-plane.is-visible
+  .eventgrid-3d
+  .eventgrid-cell {
+  opacity: 1 !important;
+
+  --enter: 1 !important;
+
+  transform: none !important;
+}
+
+.explore-plane.is-visible
+  .animated-section,
+.explore-plane.is-visible
+  .animated-item {
+  opacity: 1 !important;
+
+  transform: none !important;
+
+  visibility: visible !important;
+}
+
+/* ================================================================
+   FEATURE NODE
+   ================================================================ */
+
+.explore-plane
+  .feat-stage {
+  overflow: visible !important;
+
+  padding: 0 !important;
+
+  margin: 0 !important;
+}
+
+.explore-plane
+  .feat-shell {
+  padding:
+    0.25rem
+    0.5rem !important;
+
+  width: 100% !important;
+
+  max-width:
+    100% !important;
+}
+
+.explore-plane
+  .feat-header {
+  margin:
+    0 auto
+    0.65rem !important;
+
+  max-width:
+    32rem !important;
+}
+
+.explore-plane
+  .feat-heading {
+  font-size:
+    clamp(
+      1.35rem,
+      2.6vw,
+      1.85rem
+    ) !important;
+
+  margin:
+    0.35rem
+    0
+    0.4rem !important;
+}
+
+.explore-plane
+  .feat-lead {
+  font-size:
+    0.78rem !important;
+
+  margin:
+    0 auto !important;
+
+  line-height:
+    1.35 !important;
+}
+
+.explore-plane
+  .feat-marquee {
+  display: none !important;
+}
+
+.explore-plane
+  .feat-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    ) !important;
+
+  gap:
+    0.55rem !important;
+
+  margin: 0 !important;
+}
+
+.explore-plane
+  .feat-card {
+  padding:
+    0.7rem
+    0.8rem !important;
+
+  min-height:
+    0 !important;
+}
+
+/* ================================================================
+   SEARCH + EVENTS
+   ================================================================ */
+
+.explore-plane
+  .search-stage {
+  position: relative;
+
+  z-index: 5;
+
+  flex-shrink: 0;
+
+  padding: 0 !important;
+
+  margin:
+    0
+    0
+    0.35rem !important;
+
+  background:
+    transparent !important;
+
+  overflow:
+    visible !important;
+}
+
+.explore-plane
+  .search-stage
+  > div {
+  padding:
+    0
+    0.25rem !important;
+}
+
+.explore-plane
+  .search-stage
+  .card-surface {
+  padding:
+    0.1rem !important;
+}
+
+.explore-plane
+  .search-stage
+  .btn-gold {
+  padding:
+    0.4rem
+    0.85rem !important;
+
+  font-size:
+    12px !important;
+}
+
+.explore-plane
+  .eventgrid-stage {
+  margin: 0 !important;
+
+  padding: 0 !important;
+
+  min-height:
+    0 !important;
+
+  overflow:
+    visible !important;
+}
+
+.explore-plane
+  .eventgrid-shell {
+  padding:
+    0
+    0.25rem !important;
+}
+
+.explore-plane
+  .eventgrid-header {
+  margin-bottom:
+    0.35rem !important;
+}
+
+.explore-plane
+  .eventgrid-title {
+  font-size:
+    clamp(
+      1.05rem,
+      1.7vw,
+      1.35rem
+    ) !important;
+}
+
+.explore-plane
+  .eventgrid-lead {
+  display: none !important;
+}
+
+.explore-plane
+  .eventgrid-3d {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    ) !important;
+
+  gap:
+    0.4rem !important;
+}
+
+.explore-plane
+  .eventgrid-cell {
+  opacity: 1 !important;
+
+  --enter: 1 !important;
+
+  transform: none !important;
+}
+
+/* ================================================================
+   EVENT CARD COMPRESSION
+   ================================================================ */
+
+.explore-plane
+  .card-surface
+  .h-52 {
+  height:
+    52px !important;
+
+  min-height:
+    52px !important;
+
+  max-height:
+    52px !important;
+}
+
+.explore-plane
+  .card-surface
+  .p-5 {
+  padding:
+    0.35rem
+    0.5rem !important;
+}
+
+.explore-plane
+  .card-surface
+  h3 {
+  font-size:
+    11px !important;
+
+  line-height:
+    1.2 !important;
+
+  -webkit-line-clamp:
+    1 !important;
+
+  line-clamp:
+    1 !important;
+}
+
+.explore-plane
+  .card-surface
+  p.line-clamp-2 {
+  display:
+    none !important;
+}
+
+/* ================================================================
+   HUD
+   ================================================================ */
+
+.explore-travel-hud {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 28px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+  padding:
+    10px
+    16px;
+
+  border:
+    1px solid
+    rgba(
+      215,
+      176,
+      88,
+      0.16
+    );
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(
+      5,
+      5,
+      5,
+      0.62
+    );
+
+  backdrop-filter:
+    blur(12px);
+
+  box-shadow:
+    0 12px
+    50px
+    rgba(
+      0,
+      0,
+      0,
+      0.45
+    );
+
+  pointer-events:
+    none;
+}
+
+.travel-status {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  white-space: nowrap;
+
+  color:
+    rgba(
+      225,
+      193,
+      116,
+      0.72
+    );
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing:
+    0.18em;
+}
+
+.travel-status-dot {
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    #d6af58;
+
+  box-shadow:
+    0 0 10px
+      rgba(
+        216,
+        175,
+        82,
+        0.9
+      );
+
+  animation:
+    hudPulse
+    1s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes hudPulse {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.travel-line {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.travel-line span {
+  display: block;
+
+  width: 18px;
+
+  height: 2px;
+
+  background:
+    rgba(
+      215,
+      176,
+      88,
+      0.16
+    );
+
+  transition:
+    background
+      0.2s ease,
+    width
+      0.2s ease;
+}
+
+.travel-line span.is-active {
+  width: 30px;
+
+  background:
+    #d7b15e;
+
+  box-shadow:
+    0 0 8px
+      rgba(
+        215,
+        176,
+        88,
+        0.55
+      );
+}
+
+.travel-counter {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color:
+    #d7b15e;
+
+  font-size: 10px;
+
+  letter-spacing:
+    0.16em;
+}
+
+.travel-counter small {
+  color:
+    rgba(
+      215,
+      176,
+      88,
+      0.35
+    );
+}
+
+/* ================================================================
+   NODE RAIL
+   ================================================================ */
+
+.explore-node-rail {
+  position: absolute;
+
+  right: 28px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  z-index: 100;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  pointer-events: none;
+}
+
+.explore-node-rail::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: 50%;
+
+  width: 1px;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(
+        214,
+        176,
+        85,
+        0.3
+      ),
+      transparent
+    );
+}
+
+.explore-node-rail span {
+  position: relative;
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(
+      214,
+      176,
+      85,
+      0.22
+    );
+
+  transition:
+    0.3s ease;
+}
+
+.explore-node-rail span.is-active {
+  width: 9px;
+
+  height: 9px;
+
+  background:
+    #d9b664;
+
+  box-shadow:
+    0 0 15px
+      rgba(
+        217,
+        182,
+        100,
+        0.9
+      );
+}
+
+/* ================================================================
+   TRAVEL MESSAGE
+   ================================================================ */
+
+.explore-travel-message {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  z-index: 90;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 7px;
+
+  pointer-events: none;
+
+  text-align: center;
+}
+
+.explore-travel-message span {
+  display: block;
+
+  padding:
+    10px
+    18px;
+
+  border:
+    1px solid
+    rgba(
+      215,
+      176,
+      88,
+      0.15
+    );
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(
+      3,
+      3,
+      3,
+      0.48
+    );
+
+  color:
+    rgba(
+      216,
+      180,
+      91,
+      0.62
+    );
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing:
+    0.3em;
+
+  white-space: nowrap;
+
+  backdrop-filter:
+    blur(8px);
+}
+
+.travel-message-sub {
+  color:
+    rgba(
+      216,
+      180,
+      91,
+      0.32
+    );
+
+  font-size: 7px;
+
+  letter-spacing:
+    0.22em;
+}
+
+.travel-message-line {
+  width: 60px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(
+        225,
+        190,
+        103,
+        0.7
+      ),
+      transparent
+    );
+
+  box-shadow:
+    0 0 10px
+      rgba(
+        225,
+        190,
+        103,
+        0.5
+      );
+}
+
+/* ================================================================
+   TOP FLIGHT INDICATOR
+   ================================================================ */
+
+.explore-flight-indicator {
+  position: absolute;
+
+  left: 28px;
+
+  top: 28px;
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color:
+    rgba(
+      215,
+      177,
+      92,
+      0.38
+    );
+
+  font-size: 7px;
+
+  letter-spacing:
+    0.28em;
+
+  pointer-events: none;
+}
+
+.flight-dot {
+  width: 4px;
+
+  height: 4px;
+
+  border-radius: 50%;
+
+  background:
+    #d8b15d;
+
+  box-shadow:
+    0 0 10px
+      rgba(
+        216,
+        177,
+        93,
+        0.9
+      );
+}
+
+.flight-line {
+  width: 30px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(
+        216,
+        177,
+        93,
+        0.7
+      ),
+      transparent
+    );
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 900px) {
+  .explore-plane {
+    width: 92vw;
+  }
+
+  .explore-travel-hud {
+    bottom: 18px;
+
+    gap: 12px;
+
+    padding:
+      8px
+      12px;
+  }
+
+  .travel-status {
+    display: none;
+  }
+
+  .explore-node-rail {
+    right: 12px;
+  }
+
+  .explore-flight-indicator {
+    left: 16px;
+
+    top: 16px;
+  }
+
+  .explore-space-object {
+    transform:
+      scale(0.75);
+  }
+
+  .explore-planet {
+    transform:
+      scale(0.78);
+  }
+}
+
+@media (max-width: 639px) {
+  .explore-plane
+    .feat-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      ) !important;
+  }
+
+  .explore-plane
+    .eventgrid-3d {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      ) !important;
+  }
+
+  .explore-travel-message
+    span {
+    font-size: 7px;
+
+    letter-spacing:
+      0.2em;
+  }
+
+  .explore-travel-hud {
+    max-width:
+      calc(
+        100vw - 70px
+      );
+  }
+}
+
+/* ================================================================
+   REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-stage {
+    height: auto !important;
+  }
+
+  .explore-sticky {
+    position: relative;
+
+    height: auto;
+
+    overflow: visible;
+  }
+
+  .explore-scene {
+    position: relative;
+
+    height: auto;
+
+    perspective: none;
+  }
+
+  .explore-world {
+    position: relative;
+
+    left: auto;
+
+    top: auto;
+
+    width: 100%;
+
+    height: auto;
+
+    transform: none !important;
+  }
+
+  .explore-plane {
+    position: relative;
+
+    left: auto;
+
+    top: auto;
+
+    width: 100%;
+
+    margin:
+      0 0 100px;
+
+    transform: none !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+  }
+
+  .explore-plane-inner {
+    transform: none !important;
+
+    max-height: none !important;
+
+    overflow: visible !important;
+  }
+
+  .explore-galaxy,
+  .explore-spiral,
+  .explore-planet,
+  .explore-node-rail,
+  .explore-travel-hud,
+  .explore-travel-message,
+  .explore-flight-indicator {
+    display: none;
+  }
+}

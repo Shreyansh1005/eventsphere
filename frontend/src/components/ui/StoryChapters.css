@@ -1,0 +1,67 @@
+/* Chapter focus — content rises into camera narrative */
+
+.story-section {
+  position: relative;
+  background: transparent !important;
+}
+
+.story-section-inner {
+  transform-origin: center center;
+}
+
+/* Motion chapters (categories, stats, features, grid…) */
+.story-section--motion .story-section-inner {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+  opacity: calc(0.4 + var(--section-focus, 0.5) * 0.6);
+  transform:
+    translate3d(0, calc((1 - var(--section-focus, 1)) * 32px), 0)
+    scale(calc(0.97 + var(--section-focus, 1) * 0.03));
+  filter: blur(calc((1 - var(--section-focus, 1)) * 1.2px));
+}
+
+.story-section--motion.is-focused .story-section-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Static chapters (hero, spatial) — never transform (preserves sticky/globe) */
+.story-section--static .story-section-inner {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Travel light streaks while camera moves between nodes */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(var(--story-travel, 0) * 0.4);
+  background: repeating-linear-gradient(
+    -14deg,
+    transparent,
+    transparent 14px,
+    rgba(212, 175, 106, 0.035) 14px,
+    rgba(212, 175, 106, 0.035) 15px
+  );
+  transition: opacity 0.2s ease;
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-section--motion .story-section-inner {
+    transition: none;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  body::after {
+    display: none;
+  }
+}

@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --stage-ink: #f4eedd;
+  --stage-ink-soft: rgba(244, 238, 221, 0.65);
+  --gold-1: #d4af6a;
+  --gold-2: #a4801f;
+  --gold-3: #f2d690;
+  --gold-4: #fff3d0;
+  --garnet: #b23a46;
+  --gold-gradient: linear-gradient(135deg, var(--gold-2), var(--gold-1) 50%, var(--gold-3) 100%);
+  
+  --stage-glass-bg: rgba(12, 10, 7, 0.72);
+  --stage-glass-border: rgba(212, 175, 106, 0.28);
+  --stage-glow: rgba(212, 175, 106, 0.18);
+  --stage-hover-bg: rgba(212, 175, 106, 0.12);
+
+  --header-ink: var(--stage-ink);
+  --header-ink-soft: var(--stage-ink-soft);
+  --header-border: rgba(212, 175, 106, 0.22);
+}
+
+[data-theme='light'] {
+  --stage-ink: #17140e;
+  --stage-ink-soft: rgba(23, 20, 14, 0.62);
+  --gold-1: #b6893a;
+  --gold-2: #8a6a18;
+  --gold-3: #d9a94a;
+  --gold-4: #8a6a18;
+  
+  --stage-glass-bg: rgba(255, 253, 248, 0.82);
+  --stage-glass-border: rgba(138, 106, 24, 0.28);
+  --stage-glow: rgba(138, 106, 24, 0.15);
+  --stage-hover-bg: rgba(138, 106, 24, 0.08);
+
+  --header-ink: var(--stage-ink);
+  --header-ink-soft: var(--stage-ink-soft);
+  --header-border: rgba(138, 106, 24, 0.25);
+}
+
+.text-header-ink { color: var(--header-ink); }
+.text-header-ink-soft { color: var(--header-ink-soft); }
+.border-header-border { border-color: var(--header-border); }
+
+/* FLOATING NAVBAR CONTAINER */
+.floating-navbar {
+  width: 100%;
+  max-width: 1220px;
+  border-radius: 9999px;
+  background: var(--stage-glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--stage-glass-border);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 20px var(--stage-glow);
+}
+
+.navbar-idle {
+  transform: translateY(0);
+}
+
+.navbar-scrolled {
+  transform: translateY(-2px);
+  background: rgba(8, 6, 4, 0.88);
+  border-color: rgba(212, 175, 106, 0.4);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 28px rgba(212, 175, 106, 0.25);
+}
+
+/* LOGO STYLING */
+.logo-ring {
+  box-shadow: 0 0 12px var(--stage-glow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.group:hover .logo-ring {
+  transform: scale(1.08);
+  border-color: var(--gold-3);
+}
+
+.logo-text {
+  letter-spacing: 0.22em;
+}
+
+/* NAV LINKS */
+.floating-nav-link {
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.floating-nav-link:hover {
+  background: var(--stage-hover-bg);
+  color: var(--stage-ink);
+}
+
+/* FLOATING GOLD BUTTON */
+.btn-floating-gold {
+  background: transparent;
+  color: var(--gold-1);
+  border: 1px solid var(--gold-1);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(212, 175, 106, 0.1);
+}
+
+.btn-floating-gold:hover {
+  background: var(--gold-gradient);
+  color: #120e08;
+  border-color: transparent;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 25px var(--stage-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-floating-gold:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-navbar, .btn-floating-gold, .floating-nav-link {
+    transition: none;
+  }
+}

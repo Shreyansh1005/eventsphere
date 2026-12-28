@@ -1,0 +1,27 @@
+# EventSphere — website + API on ONE free Render service.
+# Website:  https://<service>.onrender.com
+# API:      https://<service>.onrender.com/api   (use this in the mobile app)
+services:
+  - type: web
+    name: eventsphere
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: ../frontend/dist
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false          # paste your MongoDB Atlas connection string when Render asks
+      - key: SEED_DEMO
+        value: "true"        # fills demo events/accounts the first time (only if the database is empty)
+      - key: CLIENT_ORIGIN
+        value: "*"

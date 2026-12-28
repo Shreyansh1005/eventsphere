@@ -1,0 +1,278 @@
+/* ═══════════════════════════════════════════
+   Organizer-designed tickets (TicketArt)
+   Sizes are in em so .tk--sm scales everything.
+═══════════════════════════════════════════ */
+
+.tk {
+  --tk-stub: 9.2em;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--tk-ink);
+  background: var(--tk-bg);
+  border: 1px solid var(--tk-line);
+  border-radius: 1.4em;
+  box-shadow: 0 1.2em 3em rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+.tk--sm { font-size: 11.5px; }
+.tk--sm.tk--compact, .tk--compact { font-size: 8.6px; }
+.tk--sm.tk--xs, .tk--xs { font-size: 6.5px; }
+.tk--sharp { border-radius: 0.25em; }
+
+.tk--dark {
+  --tk-bg: #0c0b10;
+  --tk-ink: #f6f3ee;
+  --tk-soft: rgba(246, 243, 238, 0.66);
+  --tk-line: rgba(255, 255, 255, 0.12);
+  --tk-glass: rgba(255, 255, 255, 0.05);
+  --tk-on-accent: #0b0b0f;
+}
+.tk--light {
+  --tk-bg: #fbfaf7;
+  --tk-ink: #17151b;
+  --tk-soft: rgba(23, 21, 27, 0.6);
+  --tk-line: rgba(0, 0, 0, 0.1);
+  --tk-glass: rgba(0, 0, 0, 0.03);
+  --tk-on-accent: #ffffff;
+  box-shadow: 0 1.2em 3em rgba(0, 0, 0, 0.12);
+}
+
+/* ── Backgrounds ── */
+.tk--dark.tk-bg--gradient {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tk-accent) 34%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--tk-accent2) 24%, transparent), transparent 60%),
+    linear-gradient(135deg, #15131b, #08070b);
+}
+.tk--light.tk-bg--gradient {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tk-accent) 18%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--tk-accent2) 14%, transparent), transparent 60%),
+    linear-gradient(135deg, #ffffff, #f4f1ea);
+}
+.tk-bg--solid { border-color: color-mix(in srgb, var(--tk-accent) 40%, var(--tk-line)); }
+.tk-bg--image { background: var(--tk-image) center / cover no-repeat; }
+.tk-bg--image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.tk--dark.tk-bg--image::before { background: linear-gradient(110deg, rgba(8, 8, 12, 0.92) 35%, rgba(8, 8, 12, 0.6)); }
+.tk--light.tk-bg--image::before { background: linear-gradient(110deg, rgba(255, 255, 255, 0.94) 35%, rgba(255, 255, 255, 0.72)); }
+
+/* ── Patterns ── */
+.tk-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(115deg, transparent 20%, #000 75%);
+  mask: linear-gradient(115deg, transparent 20%, #000 75%);
+}
+.tk-pat--dots .tk-pattern { background: radial-gradient(color-mix(in srgb, var(--tk-accent) 45%, transparent) 1.2px, transparent 1.7px) 0 0 / 1em 1em; }
+.tk-pat--grid .tk-pattern {
+  background:
+    linear-gradient(color-mix(in srgb, var(--tk-accent) 22%, transparent) 1px, transparent 1px) 0 0 / 1.4em 1.4em,
+    linear-gradient(90deg, color-mix(in srgb, var(--tk-accent) 22%, transparent) 1px, transparent 1px) 0 0 / 1.4em 1.4em;
+}
+.tk-pat--waves .tk-pattern { background: repeating-radial-gradient(circle at 110% 120%, transparent 0 0.9em, color-mix(in srgb, var(--tk-accent) 28%, transparent) 0.9em 1em); }
+.tk-pat--rays .tk-pattern { background: repeating-conic-gradient(from 0deg at 92% 50%, color-mix(in srgb, var(--tk-accent) 22%, transparent) 0 6deg, transparent 6deg 14deg); }
+
+/* ── Shared pieces ── */
+.tk svg { width: 1em; height: 1em; flex-shrink: 0; }
+.tk .tk-qr svg { width: auto; height: auto; display: block; }
+.tk-main { position: relative; padding: 1.3em 1.4em; min-width: 0; display: flex; flex-direction: column; gap: 0.6em; }
+.tk-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; }
+.tk-logo {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 0.6em;
+  border-radius: 0.7em;
+  font-weight: 900;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  color: var(--tk-on-accent);
+  background: linear-gradient(135deg, var(--tk-accent), var(--tk-accent2));
+}
+.tk-tier {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tk-accent);
+}
+.tk--light .tk-tier { color: color-mix(in srgb, var(--tk-accent) 80%, #000); }
+.tk-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.tk-details { display: flex; flex-direction: column; gap: 0.3em; font-size: 0.86em; color: var(--tk-soft); }
+.tk-row { display: flex; align-items: flex-start; gap: 0.5em; line-height: 1.35; }
+.tk-row svg { margin-top: 0.15em; color: var(--tk-accent); }
+.tk-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8em; margin-top: auto; padding-top: 0.4em; flex-wrap: wrap; }
+.tk-label { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.68em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tk-soft); }
+.tk-holder { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.tk-holder b { font-size: 1em; font-weight: 700; overflow-wrap: anywhere; }
+.tk-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2em; }
+.tk-price { font-size: 1.15em; font-weight: 900; color: var(--tk-accent); font-variant-numeric: tabular-nums; }
+.tk--light .tk-price { color: color-mix(in srgb, var(--tk-accent) 80%, #000); }
+.tk-order { display: inline-flex; align-items: center; gap: 0.25em; font: 600 0.72em/1 ui-monospace, Menlo, monospace; color: var(--tk-soft); }
+.tk-qr { padding: 0.45em; border-radius: 0.7em; background: #fff; line-height: 0; box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.25); }
+.tk-code { font: 600 0.72em/1 ui-monospace, Menlo, monospace; letter-spacing: 0.08em; color: var(--tk-soft); }
+.tk-note { position: relative; padding: 0.55em 1.4em; font-size: 0.75em; color: var(--tk-soft); border-top: 1px dashed var(--tk-line); grid-column: 1 / -1; }
+.tk-stamp {
+  position: absolute;
+  right: 22%;
+  top: 38%;
+  padding: 0.25em 0.7em;
+  border: 2px solid #19c37d;
+  border-radius: 0.4em;
+  color: #19c37d;
+  font-weight: 900;
+  font-size: 0.85em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  background: color-mix(in srgb, var(--tk-bg) 70%, transparent);
+}
+
+/* Perforated stub with two notches cut out of the ticket */
+.tk--classic,
+.tk--stub {
+  -webkit-mask:
+    radial-gradient(circle 0.8em at right var(--tk-stub) top 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.8em at right var(--tk-stub) bottom 0, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 0.8em at right var(--tk-stub) top 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.8em at right var(--tk-stub) bottom 0, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.tk-stub {
+  width: var(--tk-stub);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 1em 0.6em;
+  border-left: 2px dashed color-mix(in srgb, var(--tk-accent) 45%, transparent);
+  background: var(--tk-glass);
+}
+
+/* ── Layout: classic ── */
+.tk--classic { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+
+/* ── Layout: concert stub ── */
+.tk--stub { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; }
+.tk-side {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--tk-accent), var(--tk-accent2));
+  color: var(--tk-on-accent);
+}
+.tk-side span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 900;
+  font-size: 0.82em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tk--stub .tk-title { font-family: Inter, system-ui, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; font-size: 1.3em; }
+
+/* ── Layout: conference pass (vertical) ── */
+.tk--pass {
+  max-width: 21em;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55em;
+  padding: 1.6em 1.4em 0;
+  text-align: center;
+}
+.tk-hole { align-self: center; width: 3.6em; height: 0.7em; border-radius: 1em; background: rgba(0, 0, 0, 0.55); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6); margin-bottom: 0.3em; }
+.tk--light .tk-hole { background: rgba(0, 0, 0, 0.18); }
+.tk-pass-head { display: flex; align-items: center; justify-content: space-between; }
+.tk--pass .tk-title { font-size: 1.25em; }
+.tk-pass-name { font-size: 1.55em; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin-top: 0.2em; overflow-wrap: anywhere; }
+.tk--pass .tk-details { align-items: center; text-align: center; }
+.tk--pass .tk-row { justify-content: center; }
+.tk-pass-qr { display: flex; flex-direction: column; align-items: center; gap: 0.45em; margin: 0.5em 0; }
+.tk-band {
+  margin: 0.4em -1.4em 0;
+  padding: 0.75em 1.4em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  background: linear-gradient(90deg, var(--tk-accent), var(--tk-accent2));
+  color: var(--tk-on-accent);
+  font-weight: 900;
+  font-size: 0.9em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tk--pass .tk-note { margin: 0 -1.4em; text-align: center; }
+
+/* ── Layout: minimal ── */
+.tk--minimal { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 0.3em solid var(--tk-accent); box-shadow: 0 0.6em 2em rgba(0, 0, 0, 0.2); }
+.tk--minimal .tk-logo { background: transparent; color: var(--tk-accent); border: 1.5px solid currentColor; }
+.tk--minimal .tk-title { font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+.tk-qrcol { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; padding: 1em 1.2em; border-left: 1px solid var(--tk-line); }
+
+/* ── Layout: festival band ── */
+.tk--festival {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  background: linear-gradient(110deg, var(--tk-accent), var(--tk-accent2)) !important;
+  border: 0;
+  box-shadow: 0 0 2.2em color-mix(in srgb, var(--tk-accent) 45%, transparent), 0 1em 2.5em rgba(0, 0, 0, 0.35);
+  --tk-ink: #ffffff;
+  --tk-soft: rgba(255, 255, 255, 0.82);
+}
+.tk--festival.tk--light { --tk-ink: #111; --tk-soft: rgba(0, 0, 0, 0.7); }
+.tk-fest-logo {
+  display: grid;
+  place-items: center;
+  padding: 0 0.7em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 900;
+  font-size: 1.6em;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 0.5em rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.22);
+}
+.tk--festival .tk-main { background: rgba(0, 0, 0, 0.32); }
+.tk--festival.tk--light .tk-main { background: rgba(255, 255, 255, 0.55); }
+.tk--festival .tk-title { font-family: Inter, system-ui, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 1.35em; }
+.tk--festival .tk-tier,
+.tk--festival .tk-price,
+.tk--festival .tk-row svg { color: var(--tk-ink); }
+.tk-fest-qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45em; padding: 0.9em; background: rgba(0, 0, 0, 0.22); }
+.tk--festival .tk-code { color: var(--tk-soft); }
+.tk--festival .tk-note { border-top-color: rgba(255, 255, 255, 0.35); }
+
+@media (max-width: 560px) {
+  .tk--classic,
+  .tk--minimal { grid-template-columns: 1fr; -webkit-mask: none; mask: none; }
+  .tk--classic .tk-stub,
+  .tk--minimal .tk-qrcol { width: auto; flex-direction: row; justify-content: space-between; border-left: 0; border-top: 2px dashed color-mix(in srgb, var(--tk-accent) 45%, transparent); }
+}
+
+@media print {
+  .tk { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,249 @@
+/* ═══════════════════════════════════════════
+   EventSphere — EventGrid (advanced 3D stage)
+   Reuses global theme tokens. RAF-driven tilt,
+   scroll-linked recline, cursor specular sheen,
+   parallax depth layers, depth-sorted reveal.
+═══════════════════════════════════════════ */
+
+.eventgrid-3d {
+  position: relative;
+  perspective: 1500px;
+  perspective-origin: 50% 28%;
+  overflow-x: clip;
+  transform-style: preserve-3d;
+}
+
+/* 3D shell per card */
+.eventgrid-cell {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  opacity: 0;
+  /* Entrance start: deep in Z, tilted, lifted. Vars let JS drive live tilt. */
+  --rx: 0deg;
+  --ry: 0deg;
+  --tz: 0px;
+  --enter: 0; /* 0 = hidden start, 1 = fully revealed (set via .is-revealed) */
+  transform:
+    translateY(calc((1 - var(--enter)) * 46px))
+    translateZ(calc(-180px + var(--enter) * 180px))
+    rotateX(calc((1 - var(--enter)) * 14deg));
+  transition:
+    opacity 0.85s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+.eventgrid-3d.is-revealed .eventgrid-cell {
+  opacity: 1;
+  --enter: 1;
+}
+
+/* Tilt layer — JS writes --rx/--ry/--tz here every frame (RAF-eased). */
+.eventgrid-tilt {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--rx))
+    rotateY(var(--ry))
+    translateZ(var(--tz));
+  /* No CSS transition — RAF provides the smoothing. */
+}
+
+/* Parallax aura sits BEHIND the card (deeper Z), so it drifts opposite
+   to the card face as the tilt changes → real depth separation. */
+/* .eventgrid-aura {
+  position: absolute;
+  inset: -6%;
+  border-radius: calc(var(--radius-card) + 6px);
+  background: radial-gradient(
+    120% 120% at 50% 10%,
+    var(--stage-glow),
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateZ(-60px) scale(1.02);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.eventgrid-cell:hover .eventgrid-aura {
+  opacity: 1;
+} */
+
+/* The EventCard face — floats forward in Z. Untouched component inside. */
+.eventgrid-face {
+  position: relative;
+  height: 100%;
+  z-index: 2;
+  transform: translateZ(40px);
+  transform-style: preserve-3d;
+  border-radius: var(--radius-card);
+}
+.eventgrid-face > * { height: 100%; }
+
+/* Cursor-tracked specular sheen ABOVE the card (nearest Z). --gx/--gy
+   follow the pointer; opacity blooms on hover. */
+.eventgrid-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateZ(60px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.eventgrid-cell:hover .eventgrid-glare { opacity: 1; }
+.eventgrid-glare::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    closest-side circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 243, 208, 0.28),
+    rgba(242, 214, 144, 0.10) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Thin gold edge that catches "light" on the leading side while tilting. */
+.eventgrid-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 214, 144, 0.55),
+    transparent 40%,
+    transparent 60%,
+    rgba(212, 175, 106, 0.35)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+.eventgrid-cell:hover .eventgrid-face::after { opacity: 1; }
+
+@media (hover: none) {
+  .eventgrid-tilt { transform: none !important; }
+  .eventgrid-face { transform: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventgrid-cell {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1;
+    --enter: 1;
+  }
+  .eventgrid-tilt,
+  .eventgrid-face { transform: none !important; }
+  .eventgrid-aura,
+  .eventgrid-glare,
+  .eventgrid-face::after { transition: none !important; }
+}
+.spatial-embers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spatial-embers canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ensure content in both components sits above the background embers */
+#event-grid-section > *:not(.spatial-embers),
+#features > *:not(.spatial-embers) {
+  position: relative;
+  z-index: 2;
+}
+
+/* atmosphere continuity eventgrid.css */
+.features-bento, .features-section, .event-grid-section, #features, #event-grid-section {
+  background: transparent;
+}
+
+/* ===== Stage refinements ===== */
+.eventgrid-stage {
+  background: transparent !important;
+  border: none !important;
+  margin: 0;
+  width: 100%;
+}
+
+.eventgrid-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.eventgrid-title {
+  line-height: 1.12;
+}
+
+.eventgrid-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.eventgrid-title-line > span {
+  display: inline-block;
+  animation: egTitleRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eventgrid-title-line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+
+@keyframes egTitleRise {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.eventgrid-lead {
+  opacity: 0;
+  animation: egFadeUp 0.7s ease 0.28s both;
+}
+
+.eventgrid-host-btn {
+  opacity: 0;
+  animation: egFadeUp 0.7s ease 0.36s both;
+}
+
+@keyframes egFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stronger enter for cells */
+.eventgrid-3d .eventgrid-cell {
+  --enter: 0;
+  opacity: calc(0.15 + var(--enter) * 0.85);
+  transform:
+    translateY(calc((1 - var(--enter)) * 36px))
+    scale(calc(0.94 + var(--enter) * 0.06));
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eventgrid-3d.is-revealed .eventgrid-cell {
+  --enter: 1;
+}

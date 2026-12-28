@@ -1,0 +1,135 @@
+/* Stats pulse — slim KPI strip, black + gold */
+
+.sp-section {
+  position: relative;
+  background: #000000;
+  color: #f4eedd;
+  padding: 3.25rem 1.25rem 3.75rem;
+  border: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.sp-section::before {
+  display: none;
+}
+
+.sp-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.sp-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.sp-eyebrow {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d4af6a;
+  margin-bottom: 0.5rem;
+}
+
+.sp-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sp-gold {
+  background: linear-gradient(135deg, #a4801f, #d4af6a 45%, #fff3d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.sp-cell {
+  position: relative;
+  padding: 1.35rem 1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 106, 0.18);
+  background: linear-gradient(165deg, rgba(18, 14, 9, 0.9), rgba(0, 0, 0, 0.85));
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sp-cell:hover {
+  border-color: rgba(242, 214, 144, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(212, 175, 106, 0.12);
+}
+
+.sp-cell-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 80%;
+  height: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(212, 175, 106, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.sp-icon {
+  position: relative;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  background: rgba(212, 175, 106, 0.08);
+  color: #f2d690;
+}
+
+.sp-value {
+  position: relative;
+  z-index: 1;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4eedd;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.sp-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 106, 0.7);
+}
+
+@media (max-width: 800px) {
+  .sp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .sp-grid {
+    grid-template-columns: 1fr;
+  }
+}

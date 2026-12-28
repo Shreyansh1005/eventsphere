@@ -1,0 +1,300 @@
+.search-stage {
+  background: transparent;
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════
+   EventSphere — SearchBar (Scoped)
+═══════════════════════════════════════════ */
+
+.searchbar-shell {
+  position: relative;
+  --sb-handoff: var(--hero-handoff, 1);
+  color-scheme: light;
+}
+
+.dark .searchbar-shell {
+  color-scheme: dark;
+}
+
+/* Field Typography & Input */
+.searchbar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.searchbar-input {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: 100%;
+  outline: none;
+}
+.searchbar-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.searchbar-filter-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Custom Dropdown Trigger */
+.searchbar-dd {
+  position: relative;
+  width: 100%;
+}
+
+.searchbar-dd-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  outline: none;
+  text-align: left;
+}
+
+.searchbar-dd-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchbar-dd-caret {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.searchbar-dd-caret.is-open {
+  transform: rotate(180deg);
+  color: var(--gold-1);
+}
+.searchbar-field:focus-within .searchbar-dd-caret,
+.searchbar-dd-trigger:focus-visible .searchbar-dd-caret {
+  color: var(--gold-1);
+}
+
+/* Popup Glass Panel */
+.searchbar-dd-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -4px;
+  right: -4px;
+  z-index: 120;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--stage-glass-bg);
+  border: 1px solid var(--stage-glass-border);
+  box-shadow:
+    var(--card-shadow-hover),
+    0 0 40px var(--stage-glow);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  animation: sb-dd-in 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: top center;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+@keyframes sb-dd-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.searchbar-dd-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.searchbar-dd-option.is-active {
+  background: var(--stage-glow);
+  color: var(--text-primary);
+}
+
+.searchbar-dd-option.is-selected {
+  color: var(--gold-1);
+  font-weight: 600;
+}
+
+.searchbar-dd-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  flex-shrink: 0;
+  color: var(--gold-1);
+}
+
+/* Background Ambient Glow */
+.searchbar-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(880px, 92%);
+  height: 190%;
+  transform: translate(-50%, -50%) scale(calc(0.92 + var(--sb-handoff) * 0.12));
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    var(--stage-glow),
+    transparent 68%
+  );
+  filter: blur(34px);
+  opacity: calc(0.25 + var(--sb-handoff) * 0.5);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.2s linear, transform 0.2s ease-out;
+}
+
+/* Card Container Stacking & Motion */
+.searchbar-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transform: translateY(calc((1 - var(--sb-handoff)) * 26px));
+  opacity: calc(0.55 + var(--sb-handoff) * 0.45);
+  transition:
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.5s ease,
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.searchbar-card.is-dd-open,
+.searchbar-card:has(.searchbar-dd-panel) {
+  overflow: visible;
+  z-index: 40;
+}
+
+.searchbar-field:has(.searchbar-dd-panel) {
+  z-index: 50;
+}
+
+.searchbar-card:focus-within {
+  border-color: var(--gold-1);
+  box-shadow:
+    var(--card-shadow-hover),
+    0 0 0 3px var(--stage-glow),
+    0 0 60px var(--stage-glow);
+  transform: translateY(calc((1 - var(--sb-handoff)) * 26px - 3px));
+}
+
+/* Field Underline Effect */
+.searchbar-field {
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.searchbar-field::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.searchbar-field:focus-within::after {
+  transform: scaleX(1);
+  opacity: 0.9;
+}
+
+.searchbar-field:focus-within {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--stage-glow)
+  );
+}
+
+.searchbar-field .searchbar-icon {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.searchbar-field:focus-within .searchbar-icon {
+  color: var(--gold-1);
+  transform: scale(1.08);
+}
+
+/* Pills & Filter Tags */
+.searchbar-pill {
+  position: relative;
+  transition:
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.3s ease;
+}
+
+.searchbar-pill.is-active {
+  box-shadow: 0 8px 24px var(--stage-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.searchbar-pill:not(.is-active):hover {
+  transform: translateY(-1px);
+}
+
+/* Result Counter Animation */
+@keyframes sb-count-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); color: var(--gold-1); }
+  100% { transform: scale(1); }
+}
+
+.searchbar-count.is-changing {
+  animation: sb-count-pop 0.4s ease;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchbar-card,
+  .searchbar-glow,
+  .searchbar-field::after,
+  .searchbar-pill,
+  .searchbar-count.is-changing,
+  .searchbar-dd-panel,
+  .searchbar-dd-caret {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
