@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import './footer.css';
+import EsMark, { PoweredBy } from './EsMark';
 
 const COLS = [
   {
@@ -101,7 +102,7 @@ export const Footer = () => {
         <div className="es-footer-grid">
           <div className="es-footer-about">
             <div className="es-footer-logo">
-              <span className="es-footer-mark" />
+              <EsMark size={30} />
               EventSphere
             </div>
             <p className="es-footer-about-text">
@@ -143,7 +144,7 @@ export const Footer = () => {
         </div>
 
         <div className="es-footer-bottom">
-          <p>© {new Date().getFullYear()} EventSphere Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} EventSphere Inc. All rights reserved. · <PoweredBy /></p>
           <nav aria-label="Legal">
             <a href="#">Privacy</a>
             <a href="#">Terms</a>

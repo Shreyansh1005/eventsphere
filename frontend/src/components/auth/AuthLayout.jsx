@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Ticket, BarChart3, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { GoldOrb } from '../../three/GoldOrb';
+import EsMark, { PoweredBy } from '../EsMark';
 
 const POINTS = [
   { icon: Ticket, title: 'Attendees', text: 'Wallet tickets with QR check-in, reminders and one-tap rebooking.' },
@@ -16,7 +17,7 @@ export function AuthLayout({ children }) {
         <div className="auth2-orb"><GoldOrb className="w-full h-full" fill={0.72} points={2200} rings={3} distance={6.4} spin={0.08} /></div>
         <div className="auth2-stage-inner">
           <Link to="/" className="auth2-brand">
-            <span className="auth2-mark">◆</span>
+            <EsMark size={46} />
             <span>
               <span className="auth2-brand-name">EventSphere</span>
               <span className="auth2-brand-sub">Every event, onstage</span>
@@ -34,7 +35,7 @@ export function AuthLayout({ children }) {
               ))}
             </ul>
           </div>
-          <p className="auth2-foot">© {new Date().getFullYear()} EventSphere</p>
+          <p className="auth2-foot">© {new Date().getFullYear()} EventSphere · <PoweredBy /></p>
         </div>
       </aside>
       <main className="auth2-panel">

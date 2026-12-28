@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./EventSphereIntro.css";
 
 // Logo is inside: src/assets/logo.png
-import eventSphereLogo from "../../assets/logo.jpg";
+import eventSphereLogo from "../../assets/es-mark.png";
 
 export function EventSphereIntro({ onComplete }) {
   const [phase, setPhase] = useState("boot");

@@ -9,6 +9,7 @@ import { api } from '../api/client';
 import { timeAgo } from '../lib/format';
 import { Avatar } from './ui';
 import { GoldField } from '../three/GoldField';
+import EsMark, { PoweredBy } from '../components/EsMark';
 
 const TYPE_ICONS = {
   registration: Ticket, sale: Sparkles, payment: CreditCard, reminder: CalendarClock, broadcast: Megaphone,
@@ -194,7 +195,7 @@ export function DashboardLayout({ portal, basePath, nav, cta, searchPlaceholder,
       {open && <div className="ps-scrim lg:hidden" onClick={() => setOpen(false)} />}
       <aside className={`ps-sidebar ${open ? 'is-open' : ''}`}>
         <Link to="/" className="ps-brand">
-          <span className="ps-brand-mark">◆</span>
+          <EsMark size={40} />
           <span>
             <span className="ps-brand-name block">EventSphere</span>
             <span className="ps-brand-sub block">{portal}</span>
@@ -232,6 +233,7 @@ export function DashboardLayout({ portal, basePath, nav, cta, searchPlaceholder,
             </Link>
           )}
         </div>
+        <div className="text-center mt-3"><PoweredBy style={{ fontSize: 11 }} /></div>
       </aside>
 
       <div className="ps-main">
@@ -267,4 +269,3 @@ export function DashboardLayout({ portal, basePath, nav, cta, searchPlaceholder,
     </div>
   );
 }
-

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Ticket, Plus, Sparkles, LogOut, LayoutDashboard, LogIn, Menu, X } from 'lucide-react';
 import { useEventContext } from '../context/EventContext';
 import { useAuth, homeFor } from '../context/AuthContext';
+import EsMark from './EsMark';
 
 const LINKS = [
   { href: '/#discover', label: 'Discover' },
@@ -33,9 +34,7 @@ export const Header = ({ solid = false }) => {
       <div className="flex justify-between items-center w-full px-4 sm:px-margin-desktop h-[4.25rem] max-w-container-max mx-auto">
         <div className="flex items-center gap-6 md:gap-10">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform" style={{ background: 'var(--gold-gradient)', boxShadow: '0 4px 20px var(--stage-glow)' }}>
-              <span className="text-[#1b1710] text-sm font-black">◆</span>
-            </div>
+            <EsMark size={38} className="group-hover:scale-105 transition-transform" />
             <div className="flex flex-col leading-none">
               <span className={`text-[16px] font-bold tracking-tight transition-colors ${ink}`}>EventSphere</span>
               <span className={`text-[9px] font-medium tracking-[0.14em] uppercase mt-0.5 hidden sm:block ${soft}`}>Every event, onstage</span>
