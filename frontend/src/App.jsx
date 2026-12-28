@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { AuthProvider, useAuth, homeFor } from './context/AuthContext';
@@ -8,6 +8,8 @@ import { EventProvider, useEventContext } from './context/EventContext';
 import { EventDetailsModal } from './components/EventDetailsModal';
 import { Toast } from './components/Toast';
 import { ThemeProvider, ThemeSwitcher } from './theme/ThemeProvider';
+import EsIntro, { shouldPlayIntro } from './components/ui/EsIntro';
+import EsMark, { PoweredBy } from './components/EsMark';
 
 // Route-level code splitting: the cinematic landing, auth and each portal load on demand
 const Landing = lazy(() => import('./pages/public/Landing'));
@@ -49,8 +51,9 @@ function Boot() {
   return (
     <div className="auth-loading">
       <div className="flex flex-col items-center gap-4">
-        <div className="ps-brand-mark animate-pulse">◆</div>
+        <EsMark size={64} className="animate-pulse" />
         <span className="text-[12px] tracking-[0.2em] uppercase">Loading the stage…</span>
+        <PoweredBy style={{ marginTop: 8, fontSize: 11 }} />
       </div>
     </div>
   );
@@ -143,8 +146,11 @@ function AppRoutes() {
 }
 
 export function App() {
+  // Opening animation plays on the first page load of each browser session
+  const [intro, setIntro] = useState(shouldPlayIntro);
   return (
     <BrowserRouter>
+      {intro && <EsIntro onDone={() => setIntro(false)} />}
       <ThemeProvider>
       <ToastProvider>
         <MetaProvider>
